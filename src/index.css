@@ -132,3 +132,27 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Home hero: fade the portrait into the page so the text on its left stays
+   readable. Uses --bg, so it follows the light and dark themes. */
+.hero-fade {
+  background:
+    linear-gradient(
+      to right,
+      var(--bg) 4%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 28%,
+      transparent 60%
+    ),
+    linear-gradient(to top, var(--bg) 0%, transparent 30%);
+}
+
+@media (max-width: 767px) {
+  .hero-fade {
+    background: linear-gradient(
+      to top,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 60%, transparent) 25%,
+      transparent 55%
+    );
+  }
+}

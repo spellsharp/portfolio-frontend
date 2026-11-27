@@ -4,6 +4,7 @@
  */
 
 import cardiacFigure from "../assets/research/cardiac.jpg";
+import chdBenchFigure from "../assets/research/chd-bench.jpg";
 import colitisFigure from "../assets/research/ulcerative-colitis.jpg";
 import gsocLogo from "../assets/research/gsoc.png";
 import portrait from "../assets/home/portrait-v3.webp";
@@ -23,10 +24,12 @@ export const profile = {
   bio: [
     "I'm a deep learning researcher at Maitri-Labs. I work on medical imaging models trained on small datasets labelled by clinicians.",
     "I've worked on congenital heart disease classification and cardiac segmentation, and on grading ulcerative colitis from endoscopy. In both, I care about calibration and failure cases as much as accuracy.",
+    "Most recently, I built CHD-Bench: a benchmark in which vision-language models examine 3D cardiac CT and MRI scans in 3D Slicer and diagnose congenital heart disease.",
     "I also work on open-source scientific ML. For Google Summer of Code 2025, I added the Fourier Neural Operator to DeepChem.",
     "I contribute to Project MONAI's Ultrasound Working Group, where a collaboration led to a paper at the ASMUS workshop at MICCAI 2026. I've also published at STACOM, MICCAI's workshop on cardiac modelling.",
   ],
   interests: [
+    "Vision-language model agents for 3D imaging",
     "Medical image segmentation",
     "Ultrasound / Project MONAI",
     "Clinical model evaluation & calibration",
@@ -36,6 +39,27 @@ export const profile = {
 };
 
 export const research = [
+  {
+    slug: "chd-bench",
+    title: "CHD-Bench: diagnosing congenital heart disease through interactive examination",
+    venue: "Maitri-Labs · arXiv",
+    period: "2026",
+    figure: "cardiac",
+    image: chdBenchFigure,
+    imageAlt:
+      "Views from one CHD-Bench run: cardiac structures rendered as 3D shells, and a sagittal CT slice with segmentation outlines",
+    summary:
+      "A benchmark and open-source harness in which vision-language models examine 3D cardiac CT and MRI in 3D Slicer, then diagnose congenital heart disease.",
+    body: [
+      "Clinicians diagnose congenital heart disease by examining the scan: they scroll through slices, rotate 3D reconstructions and measure structures. CHD-Bench asks whether a vision-language model can do the same. It defines a multi-label diagnosis task and evaluation protocol over 247 CT and MRI scans from three cohorts, covering 38 CHD types.",
+      "CHD-Harness, the open-source software behind the benchmark, runs the model in a live 3D Slicer session through 22 tools for slices, 3D views, clipping, measurements and segmentations, and records each diagnosis with the views that support it. We compare medical, open-weight and closed-weight VLMs with a 3D CNN classifier and published rule-based results. The best configuration reaches a macro F1 of 0.63, 0.63 and 0.43 on the three cohorts, and interactive examination raises its macro F1 by up to 20 points over static views.",
+    ],
+    tags: ["Vision-language models", "Agents", "Benchmark", "Cardiology", "3D imaging"],
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2611.33775" },
+      { label: "Code", href: "https://github.com/Maitri-Labs-Amrita/CHD-Bench" },
+    ],
+  },
   {
     slug: "chd",
     title: "Congenital heart disease classification and cardiac segmentation",
@@ -106,6 +130,19 @@ export const research = [
 export const publications = [
   {
     title:
+      "CHD-Bench: Diagnosing Congenital Heart Disease through Interactive Examination",
+    authors:
+      "Gautham Krishnan P, Shrisharanyan Vasu, Aniketh Vijesh, Rajagopalan Rameshbabu, Harikrishnan Anil Maya, Sarin Xavier, Mahesh Kappanayil, Gilad Gressel",
+    venue: "arXiv preprint",
+    year: "2026",
+    note: "",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2611.33775" },
+      { label: "Code", href: "https://github.com/Maitri-Labs-Amrita/CHD-Bench" },
+    ],
+  },
+  {
+    title:
       "Beyond In-Distribution Metrics: A Systematic Out-of-Distribution Evaluation of Congenital Heart Disease Segmentation",
     authors:
       "Aniketh Vijesh, Shrisharanyan Vasu, Abhijit Ramesh, Clare Pomeroy-Ward, Harikrishnan Anil Maya, Sarin Xavier, Mahesh Kappanayil, Gilad Gressel",
@@ -139,7 +176,7 @@ export const experience = [
     orgUrl: "https://maitri-labs.ai",
     period: "2025 — present",
     detail:
-      "Medical imaging models for congenital heart disease classification, cardiac segmentation and ulcerative colitis grading.",
+      "Medical imaging models for congenital heart disease classification, cardiac segmentation and ulcerative colitis grading, and CHD-Bench, a benchmark for vision-language model agents that diagnose congenital heart disease from 3D scans.",
   },
   {
     role: "Contributor",
