@@ -6,26 +6,29 @@ import { profile, research, experience } from "../../content/site";
 
 const HomePage = () => (
   <>
-    {/* Hero: full-bleed portrait behind the text, faded into the page colour
-        so the text stays readable in both themes. */}
-    <section className="relative overflow-hidden">
+    {/* Hero: the portrait fills the band as a dark, muted background.
+        data-theme="dark" scopes the dark tokens to this band, so the text is
+        light on the photo in both site themes. */}
+    <section
+      data-theme="dark"
+      className="relative overflow-hidden bg-bg text-ink"
+    >
       {profile.portrait && (
-        // Capped width inside a centred frame, so wide screens do not blow
-        // the 800 px photo up into a cropped close-up.
-        <div className="absolute inset-0 mx-auto max-w-[1280px]">
-          <div className="absolute right-0 top-0 h-[400px] w-full md:inset-y-0 md:h-auto md:w-[60%] md:max-w-[680px]">
-            <img
-              src={profile.portrait}
-              alt={profile.name}
-              className="h-full w-full object-cover object-[center_30%]"
-            />
-            <div aria-hidden="true" className="hero-fade absolute inset-0" />
-          </div>
+        // On desktop the photo covers the right part of the band only, so the
+        // face sits beside the text, not behind it.
+        <div className="absolute inset-y-0 right-0 w-full md:w-[65%] md:max-w-[900px]">
+          <img
+            src={profile.portrait}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-[center_30%] grayscale-[40%]"
+          />
+          <div aria-hidden="true" className="hero-shade absolute -inset-1" />
         </div>
       )}
 
       <Container className="relative">
-        <div className="max-w-[480px] lg:max-w-[560px] pb-20 pt-[330px] md:flex md:min-h-[600px] md:flex-col md:justify-center md:pb-28 md:pt-24">
+        <div className="max-w-[560px] py-28 md:flex md:min-h-[620px] md:flex-col md:justify-center md:py-24">
           <div className="eyebrow mb-5">
             {profile.role} ·{" "}
             <OrgName org={profile.org} orgUrl={profile.orgUrl} />

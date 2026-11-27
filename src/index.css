@@ -133,27 +133,22 @@
   }
 }
 
-/* Home hero: fade the portrait into the page so the text on its left stays
-   readable. Uses --bg, so it follows the light and dark themes. */
-.hero-fade {
+/* Home hero: darken the portrait and fade its left edge into the band. */
+.hero-shade {
   background:
     linear-gradient(
       to right,
-      var(--bg) 4%,
-      color-mix(in srgb, var(--bg) 70%, transparent) 28%,
-      transparent 60%
+      #0e0f10 3%,
+      rgba(14, 15, 16, 0.85) 18%,
+      rgba(14, 15, 16, 0.5) 45%,
+      rgba(14, 15, 16, 0.25) 100%
     ),
-    linear-gradient(to top, var(--bg) 0%, transparent 30%),
-    linear-gradient(to left, var(--bg) 0%, transparent 12%);
+    linear-gradient(to top, #0e0f10 0%, transparent 30%),
+    linear-gradient(to left, #0e0f10 0%, transparent 8%);
 }
 
 @media (max-width: 767px) {
-  .hero-fade {
-    background: linear-gradient(
-      to top,
-      var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 60%, transparent) 25%,
-      transparent 55%
-    );
+  .hero-shade {
+    background: rgba(14, 15, 16, 0.65);
   }
 }
