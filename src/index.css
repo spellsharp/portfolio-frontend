@@ -143,7 +143,8 @@
       color-mix(in srgb, var(--bg) 70%, transparent) 28%,
       transparent 60%
     ),
-    linear-gradient(to top, var(--bg) 0%, transparent 30%);
+    linear-gradient(to top, var(--bg) 0%, transparent 30%),
+    linear-gradient(to left, var(--bg) 0%, transparent 12%);
 }
 
 @media (max-width: 767px) {

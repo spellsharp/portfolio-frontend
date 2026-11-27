@@ -10,13 +10,17 @@ const HomePage = () => (
         so the text stays readable in both themes. */}
     <section className="relative overflow-hidden">
       {profile.portrait && (
-        <div className="absolute right-0 top-0 h-[400px] w-full md:inset-y-0 md:h-auto md:w-[60%]">
-          <img
-            src={profile.portrait}
-            alt={profile.name}
-            className="h-full w-full object-cover object-[center_30%]"
-          />
-          <div aria-hidden="true" className="hero-fade absolute inset-0" />
+        // Capped width inside a centred frame, so wide screens do not blow
+        // the 800 px photo up into a cropped close-up.
+        <div className="absolute inset-0 mx-auto max-w-[1280px]">
+          <div className="absolute right-0 top-0 h-[400px] w-full md:inset-y-0 md:h-auto md:w-[60%] md:max-w-[680px]">
+            <img
+              src={profile.portrait}
+              alt={profile.name}
+              className="h-full w-full object-cover object-[center_30%]"
+            />
+            <div aria-hidden="true" className="hero-fade absolute inset-0" />
+          </div>
         </div>
       )}
 

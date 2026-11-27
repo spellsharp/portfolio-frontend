@@ -4,7 +4,7 @@
  */
 
 import cardiacFigure from "../assets/research/cardiac.jpg";
-import chdBenchFigure from "../assets/research/chd-bench.jpg";
+import chdBenchFigure from "../assets/research/chd-bench-slicer.jpg";
 import colitisFigure from "../assets/research/ulcerative-colitis.jpg";
 import gsocLogo from "../assets/research/gsoc.png";
 import portrait from "../assets/home/portrait-v3.webp";
@@ -47,7 +47,7 @@ export const research = [
     figure: "cardiac",
     image: chdBenchFigure,
     imageAlt:
-      "Views from one CHD-Bench run: cardiac structures rendered as 3D shells, and a sagittal CT slice with segmentation outlines",
+      "3D Slicer four-up view from a CHD-Bench run: a 3D render of the segmented heart and axial, coronal and sagittal CT slices",
     summary:
       "A benchmark and open-source harness in which vision-language models examine 3D cardiac CT and MRI in 3D Slicer, then diagnose congenital heart disease.",
     body: [
