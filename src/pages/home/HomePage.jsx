@@ -1,26 +1,93 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Section } from "../../components/misc/Layout";
 import Icon from "../../components/misc/Icons";
 import OrgName from "../../components/misc/OrgName";
 import { profile, research, experience } from "../../content/site";
 
+const facets = [
+  "build deep learning models for medical imaging.",
+  "contribute to MONAI and DeepChem.",
+  "perform Carnatic music on stage.",
+  "teach AI agents to read 3D hearts.",
+];
+
+const heroFacts = [
+  "Deep learning researcher, Maitri-Labs, Kochi",
+  "2 papers at MICCAI 2026 workshops",
+  "Google Summer of Code 2025, DeepChem",
+  "Young Indian Cultural Ambassador 2026",
+];
+
+// "I ___." with the blank cycling through facets. Screen readers get one
+// static sentence; reduced-motion users see the first facet only.
+const RotatingLine = () => {
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let swap;
+    const id = setInterval(() => {
+      setShown(false);
+      swap = setTimeout(() => {
+        setI((n) => (n + 1) % facets.length);
+        setShown(true);
+      }, 350);
+    }, 3200);
+    return () => {
+      clearInterval(id);
+      clearTimeout(swap);
+    };
+  }, []);
+
+  return (
+    <p className="min-h-[3.6em] text-xl leading-snug text-muted md:text-[22px]">
+      <span className="sr-only">{profile.tagline}</span>
+      <span aria-hidden="true">
+        I{" "}
+        <span
+          className={`text-ink transition-opacity duration-300 ${
+            shown ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {facets[i]}
+        </span>
+      </span>
+    </p>
+  );
+};
+
 const HomePage = () => (
   <>
-    {/* Hero: text on the left, a full-colour framed portrait on the right. */}
-    <section>
-      <Container>
-        <div className="grid items-center gap-12 py-20 md:min-h-[600px] md:grid-cols-[1fr_minmax(0,380px)] md:gap-16 md:py-24">
-          <div className="max-w-[560px]">
-            <div className="eyebrow mb-5">
-              {profile.role} ·{" "}
-              <OrgName org={profile.org} orgUrl={profile.orgUrl} />
-            </div>
-            <h1 className="text-4xl leading-[1.1] md:text-6xl">
-              {profile.name}
-            </h1>
-            <p className="mt-6 max-w-prose text-lg text-muted">
-              {profile.tagline}
-            </p>
+    {/* Hero: the name runs large across the top and crosses the corner of a
+        full-colour portrait. A rotating line says who Sharan is beyond one job. */}
+    <section className="relative overflow-hidden">
+      <Container className="relative">
+        {profile.portrait && (
+          <div className="relative -mx-6 mb-[-4.5rem] md:absolute md:right-10 md:top-28 md:mx-0 md:mb-0 md:w-[44%]">
+            <img
+              src={profile.portrait}
+              alt={`Portrait of ${profile.name}`}
+              className="aspect-[4/5] max-h-[62vh] w-full object-cover object-[0%_30%] md:max-h-none md:rounded-[4px]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bg to-transparent md:hidden"
+            />
+          </div>
+        )}
+
+        <div className="relative z-10 pb-20 md:min-h-[760px] md:pb-24 md:pt-20">
+          <div className="eyebrow mb-4">Hi, I'm {profile.short}</div>
+          <h1 className="hero-name">
+            Shrisharanyan
+            <br />
+            Vasu
+          </h1>
+
+          <div className="mt-8 max-w-[470px]">
+            <RotatingLine />
 
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link
@@ -47,21 +114,16 @@ const HomePage = () => (
                 <Icon name="mail" size={14} />
               </a>
             </div>
-          </div>
 
-          {profile.portrait && (
-            <div className="relative mx-auto w-full max-w-[300px] md:max-w-none">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[28px] border border-rule"
-              />
-              <img
-                src={profile.portrait}
-                alt={`Portrait of ${profile.name}`}
-                className="relative aspect-[4/5] w-full rounded-[20px] object-cover object-[center_30%] shadow-2xl shadow-black/40"
-              />
-            </div>
-          )}
+            <ul className="mt-12 grid gap-2 font-mono text-[12px] text-faint">
+              {heroFacts.map((f) => (
+                <li key={f} className="flex items-baseline gap-3">
+                  <span className="text-accent">—</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>
