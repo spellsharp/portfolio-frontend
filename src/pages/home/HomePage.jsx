@@ -1,132 +1,95 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Section } from "../../components/misc/Layout";
 import Icon from "../../components/misc/Icons";
+import HeroShader from "../../components/home/HeroShader";
 import OrgName from "../../components/misc/OrgName";
 import { profile, research, experience } from "../../content/site";
 
-const facets = [
-  "build deep learning models for medical imaging.",
-  "contribute to MONAI and DeepChem.",
-  "perform Carnatic music on stage.",
-  "teach AI agents to read 3D hearts.",
-];
-
 const heroFacts = [
-  "Deep learning researcher, Maitri-Labs, Kochi",
+  "Maitri-Labs, Kochi",
   "2 papers at MICCAI 2026 workshops",
   "Google Summer of Code 2025, DeepChem",
   "Young Indian Cultural Ambassador 2026",
 ];
 
-// "I ___." with the blank cycling through facets. Screen readers get one
-// static sentence; reduced-motion users see the first facet only.
-const RotatingLine = () => {
-  const [i, setI] = useState(0);
-  const [shown, setShown] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    let swap;
-    const id = setInterval(() => {
-      setShown(false);
-      swap = setTimeout(() => {
-        setI((n) => (n + 1) % facets.length);
-        setShown(true);
-      }, 350);
-    }, 3200);
-    return () => {
-      clearInterval(id);
-      clearTimeout(swap);
-    };
-  }, []);
-
-  return (
-    <p className="min-h-[3.6em] text-xl leading-snug text-muted md:text-[22px]">
-      <span className="sr-only">{profile.tagline}</span>
-      <span aria-hidden="true">
-        I{" "}
-        <span
-          className={`text-ink transition-opacity duration-300 ${
-            shown ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          {facets[i]}
-        </span>
+// Name split into characters that rise in one after another on load.
+const RevealLine = ({ text, delay = 0, className = "" }) => (
+  <span className={`reveal-line ${className}`} aria-hidden="true">
+    {[...text].map((ch, i) => (
+      <span
+        key={i}
+        className="reveal-char"
+        style={{ animationDelay: `${delay + i * 0.035}s` }}
+      >
+        {ch === " " ? "\u00a0" : ch}
       </span>
-    </p>
+    ))}
+  </span>
+);
+
+// Hero: very large type over a slow WebGL light field and film grain.
+const Hero = () => {
+  return (
+    <section className="hero relative isolate flex min-h-[calc(100svh-72px)] flex-col overflow-hidden">
+      <HeroShader className="-z-20" />
+      <div aria-hidden="true" className="hero-grain" />
+
+      <Container className="flex flex-1 flex-col justify-center py-20">
+        <div className="eyebrow mb-6">
+          {profile.role} · <OrgName org={profile.org} orgUrl={profile.orgUrl} />
+        </div>
+        <h1 className="hero-name" aria-label={profile.name}>
+          <RevealLine text="Shrisharanyan" />
+          <RevealLine text="Vasu" delay={0.35} className="italic" />
+        </h1>
+
+        <div className="hero-fade-in mt-10 max-w-[560px]">
+          <p className="text-lg leading-relaxed text-muted md:text-xl">
+            {profile.tagline}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Link
+              to="/research"
+              className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-2 text-[15px] text-accent transition-colors hover:bg-accent hover:text-bg"
+            >
+              Selected work
+              <Icon name="arrow" size={15} />
+            </Link>
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-ink"
+            >
+              Curriculum vitae
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-ink"
+            >
+              Email
+              <Icon name="mail" size={14} />
+            </a>
+          </div>
+        </div>
+      </Container>
+
+      <Container className="hero-fade-in w-full pb-8">
+        <ul className="grid gap-3 border-t border-rule-soft pt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint sm:grid-cols-2 lg:grid-cols-4">
+          {heroFacts.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 };
 
 const HomePage = () => (
   <>
-    {/* Hero: the name runs large across the top and crosses the corner of a
-        full-colour portrait. A rotating line says who Sharan is beyond one job. */}
-    <section className="relative overflow-hidden">
-      <Container className="relative">
-        {profile.portrait && (
-          <div className="relative -mx-6 mb-[-4.5rem] md:absolute md:right-10 md:top-28 md:mx-0 md:mb-0 md:w-[38%]">
-            <img
-              src={profile.portrait}
-              alt={`Portrait of ${profile.name}`}
-              className="aspect-[4/5] max-h-[62vh] w-full object-cover object-[0%_30%] md:max-h-none md:rounded-[4px]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bg to-transparent md:hidden"
-            />
-          </div>
-        )}
-
-        <div className="relative z-10 pb-20 md:min-h-[760px] md:pb-24 md:pt-20">
-          <div className="eyebrow mb-4">Hi, I'm {profile.short}</div>
-          <h1 className="hero-name">
-            Shrisharanyan
-            <br />
-            Vasu
-          </h1>
-
-          <div className="mt-8 max-w-[470px]">
-            <RotatingLine />
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <Link
-                to="/research"
-                className="inline-flex items-center gap-2 border-b border-accent pb-0.5 text-[15px] text-accent transition-opacity hover:opacity-70"
-              >
-                Selected work
-                <Icon name="arrow" size={15} />
-              </Link>
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-ink"
-              >
-                Curriculum vitae
-                <Icon name="arrowUpRight" size={14} />
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-ink"
-              >
-                Email
-                <Icon name="mail" size={14} />
-              </a>
-            </div>
-
-            <ul className="mt-12 grid gap-2 font-mono text-[12px] text-faint">
-              {heroFacts.map((f) => (
-                <li key={f} className="flex items-baseline gap-3">
-                  <span className="text-accent">—</span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <Hero />
 
     <Container>
       {/* Selected work */}

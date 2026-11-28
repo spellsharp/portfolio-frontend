@@ -120,16 +120,64 @@
   }
 }
 
-/* Home hero name: very large serif, set tight. On desktop it stays clear of
-   the portrait. On mobile it sits over the faded bottom of the photo, so a
-   soft shadow keeps it readable there only. */
+/* ---- Home hero ---------------------------------------------------------- */
+
 .hero-name {
-  font-size: clamp(3.2rem, 6vw, 5.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.9rem, 8vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
 }
-@media (max-width: 767px) {
-  .hero-name {
-    text-shadow: 0 2px 24px rgba(14, 15, 16, 0.6);
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.04em 0.1em 0;
+}
+.reveal-char {
+  display: inline-block;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
   }
 }
+
+.hero-fade-in {
+  animation: hero-fade 1s ease-out 0.7s both;
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Static fallback behind the WebGL canvas, for browsers without WebGL. */
+.hero {
+  background:
+    radial-gradient(60% 70% at 78% 35%, rgba(47, 158, 144, 0.22), transparent 70%),
+    radial-gradient(50% 60% at 90% 80%, rgba(70, 81, 200, 0.18), transparent 70%),
+    var(--bg);
+}
+
+/* Film grain over the light, and a fade into the page at the bottom. */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 160px;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
