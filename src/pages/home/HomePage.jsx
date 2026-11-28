@@ -1,12 +1,4 @@
-import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
 import { Container, Section } from "../../components/misc/Layout";
 import Icon from "../../components/misc/Icons";
 import OrgName from "../../components/misc/OrgName";
@@ -79,94 +71,34 @@ const Hero = () => (
   </ShaderHero>
 );
 
-/**
- * Numbered project rows. On devices with a mouse, hovering a row shows that
- * project's figure floating beside the cursor.
- */
-const WorkList = () => {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const [active, setActive] = useState(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 26, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 220, damping: 26, mass: 0.6 });
-
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    x.set(e.clientX - r.left);
-    y.set(e.clientY - r.top);
-  };
-
-  const item = active !== null ? research[active] : null;
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={() => setActive(null)}
-      className="relative"
-    >
-      <ul className="border-t border-rule-soft">
-        {research.map((r, i) => (
-          <Reveal as="li" key={r.slug} delay={i * 0.06}>
-            <Link
-              to={`/research#${r.slug}`}
-              onMouseEnter={() => setActive(i)}
-              className="work-row group grid gap-3 border-b border-rule-soft py-8 md:grid-cols-[64px_1fr_auto] md:items-baseline md:gap-8"
-            >
-              <span className="font-mono text-xs text-faint">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="transition-transform duration-500 ease-out group-hover:translate-x-3">
-                <h3 className="text-2xl leading-tight transition-colors duration-300 group-hover:text-accent md:text-[34px]">
-                  {r.title}
-                </h3>
-                <p className="mt-3 max-w-prose text-[15px] text-muted">
-                  {r.summary}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-faint md:text-right">
-                {r.period}
-              </span>
-            </Link>
-          </Reveal>
-        ))}
-      </ul>
-
-      {!reduce && (
-        <motion.div
-          aria-hidden="true"
-          style={{ x: sx, y: sy }}
-          className="pointer-events-none absolute left-0 top-0 z-20 hidden [@media(pointer:fine)]:md:block"
+/** Numbered project rows that slide and turn teal on hover. */
+const WorkList = () => (
+  <ul className="border-t border-rule-soft">
+    {research.map((r, i) => (
+      <Reveal as="li" key={r.slug} delay={i * 0.06}>
+        <Link
+          to={`/research#${r.slug}`}
+          className="work-row group grid gap-3 border-b border-rule-soft py-8 md:grid-cols-[64px_1fr_auto] md:items-baseline md:gap-8"
         >
-          <AnimatePresence>
-            {item?.image && (
-              <motion.div
-                key={item.slug}
-                initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35, ease: [0.2, 0.7, 0.1, 1] }}
-                className={`absolute left-6 top-6 w-72 overflow-hidden rounded-lg border border-rule shadow-2xl shadow-black/60 ${
-                  item.imageFit === "contain" ? "bg-white p-6" : "bg-raised"
-                }`}
-              >
-                <img
-                  src={item.image}
-                  alt=""
-                  className={`aspect-[4/3] w-full ${
-                    item.imageFit === "contain" ? "object-contain" : "object-cover"
-                  }`}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-    </div>
-  );
-};
+          <span className="font-mono text-xs text-faint">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div className="transition-transform duration-500 ease-out group-hover:translate-x-3">
+            <h3 className="text-2xl leading-tight transition-colors duration-300 group-hover:text-accent md:text-[34px]">
+              {r.title}
+            </h3>
+            <p className="mt-3 max-w-prose text-[15px] text-muted">
+              {r.summary}
+            </p>
+          </div>
+          <span className="font-mono text-xs text-faint md:text-right">
+            {r.period}
+          </span>
+        </Link>
+      </Reveal>
+    ))}
+  </ul>
+);
 
 const HomePage = () => (
   <>
