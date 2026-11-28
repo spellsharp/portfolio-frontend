@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Container, PageHeader } from "../../components/misc/Layout";
+import { Container } from "../../components/misc/Layout";
+import PageHero from "../../components/fx/PageHero";
 import ResearchEntry from "../../components/research/ResearchEntry";
 import Publications from "../../components/research/Publications";
 import { research } from "../../content/site";
@@ -16,17 +17,19 @@ const ResearchPage = () => {
   }, [hash]);
 
   return (
-    <Container>
-      <PageHeader
+    <>
+      <PageHero
         eyebrow="Research"
         title="Selected work"
         lead="Machine learning applied to clinical imaging, and the scientific ML infrastructure that supports it."
       />
-      {research.map((item) => (
-        <ResearchEntry key={item.slug} item={item} />
-      ))}
-      <Publications />
-    </Container>
+      <Container>
+        {research.map((item, i) => (
+          <ResearchEntry key={item.slug} item={item} index={i} />
+        ))}
+        <Publications />
+      </Container>
+    </>
   );
 };
 

@@ -1,5 +1,6 @@
 import Icon from "../misc/Icons";
 import { Section } from "../misc/Layout";
+import Reveal from "../fx/Reveal";
 import { publications, profile } from "../../content/site";
 
 /**
@@ -15,7 +16,9 @@ const AuthorList = ({ authors, equalContribution = [] }) => {
       <p className="mt-2 max-w-prose text-[15px] text-muted">
         {names.map((name, i) => (
           <span key={name}>
-            <span className={name === profile.name ? "font-medium text-ink" : ""}>
+            <span
+              className={name === profile.name ? "font-medium text-ink" : ""}
+            >
               {name}
             </span>
             {equalContribution.includes(name) && (
@@ -45,8 +48,13 @@ const Publications = () => {
   return (
     <Section title="Publications">
       <ol className="border-t border-rule-soft">
-        {ready.map((p) => (
-          <li key={p.title} className="border-b border-rule-soft py-6">
+        {ready.map((p, i) => (
+          <Reveal
+            as="li"
+            delay={i * 0.06}
+            key={p.title}
+            className="border-b border-rule-soft py-7"
+          >
             <h3 className="max-w-prose text-lg leading-snug">{p.title}</h3>
             {p.authors && (
               <AuthorList
@@ -77,7 +85,7 @@ const Publications = () => {
                 ))}
               </div>
             )}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>
