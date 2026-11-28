@@ -5,21 +5,20 @@ import OrgName from "../../components/misc/OrgName";
 import ShaderHero from "../../components/fx/ShaderHero";
 import RevealText from "../../components/fx/RevealText";
 import Reveal from "../../components/fx/Reveal";
-import { profile, research, experience } from "../../content/site";
+import { profile, experience } from "../../content/site";
 
 const heroFacts = [
   "Maitri-Labs, Kochi",
   "2 papers at MICCAI 2026 workshops",
   "Google Summer of Code 2025, DeepChem",
-  "Young Indian Cultural Ambassador 2026",
 ];
 
 const Hero = () => (
   <ShaderHero
-    className="min-h-[calc(100svh-72px)]"
+    className="-mt-16 min-h-[100svh] pt-16"
     footer={
       <Container className="hero-fade-in w-full pb-8">
-        <ul className="grid gap-3 border-t border-rule-soft pt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-3 border-t border-rule-soft pt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint sm:grid-cols-3">
           {heroFacts.map((f) => (
             <li key={f}>{f}</li>
           ))}
@@ -71,44 +70,11 @@ const Hero = () => (
   </ShaderHero>
 );
 
-/** Numbered project rows that slide and turn teal on hover. */
-const WorkList = () => (
-  <ul className="border-t border-rule-soft">
-    {research.map((r, i) => (
-      <Reveal as="li" key={r.slug} delay={i * 0.06}>
-        <Link
-          to={`/research#${r.slug}`}
-          className="work-row group grid gap-3 border-b border-rule-soft py-8 md:grid-cols-[64px_1fr_auto] md:items-baseline md:gap-8"
-        >
-          <span className="font-mono text-xs text-faint">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <div className="transition-transform duration-500 ease-out group-hover:translate-x-3">
-            <h3 className="text-2xl leading-tight transition-colors duration-300 group-hover:text-accent md:text-[34px]">
-              {r.title}
-            </h3>
-            <p className="mt-3 max-w-prose text-[15px] text-muted">
-              {r.summary}
-            </p>
-          </div>
-          <span className="font-mono text-xs text-faint md:text-right">
-            {r.period}
-          </span>
-        </Link>
-      </Reveal>
-    ))}
-  </ul>
-);
-
 const HomePage = () => (
   <>
     <Hero />
 
     <Container>
-      <Section title="Selected work">
-        <WorkList />
-      </Section>
-
       <Section title="Currently">
         <div className="grid gap-5 md:grid-cols-2">
           {experience.slice(0, 2).map((e, i) => (

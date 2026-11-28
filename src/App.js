@@ -55,7 +55,9 @@ const App = () => (
     <ScrollToTop />
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="flex-1">
+      {/* The navbar is fixed and 4rem tall; pages start below it, except the
+          home hero, which pulls itself up underneath. */}
+      <div className="flex-1 pt-16">
         <AnimatedRoutes />
       </div>
       <Footer />

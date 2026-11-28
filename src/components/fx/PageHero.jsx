@@ -1,23 +1,35 @@
 import { Container } from "../misc/Layout";
-import ShaderHero from "./ShaderHero";
-import RevealText from "./RevealText";
+import Reveal from "./Reveal";
 
-/** Header for inner pages: eyebrow, large rising title, lead. */
-const PageHero = ({ eyebrow, title, lead, children }) => (
-  <ShaderHero className="min-h-[58vh]">
-    <Container className="flex w-full flex-1 flex-col justify-end pb-16 pt-28">
-      {eyebrow && <div className="eyebrow mb-5">{eyebrow}</div>}
-      <h1 className="page-title" aria-label={title}>
-        <RevealText text={title} step={0.03} />
-      </h1>
-      {lead && (
-        <p className="hero-fade-in mt-7 max-w-[600px] text-lg leading-relaxed text-muted md:text-xl">
-          {lead}
-        </p>
+/**
+ * Header for inner pages. Deliberately plain: the light field and letter
+ * reveal belong to the home page only. Each page puts its own content in the
+ * header through `children` (an index, a statement, an address).
+ */
+const PageHero = ({ eyebrow, title, lead, children, aside = null }) => (
+  <header className="border-b border-rule-soft">
+    <Container className="grid gap-10 pb-14 pt-20 md:grid-cols-[1fr_auto] md:items-end md:pt-28">
+      <div>
+        {eyebrow && <div className="eyebrow mb-5">{eyebrow}</div>}
+        <Reveal y={16}>
+          <h1 className="page-title">{title}</h1>
+        </Reveal>
+        {lead && (
+          <Reveal y={16} delay={0.08}>
+            <p className="mt-7 max-w-[620px] text-lg leading-relaxed text-muted md:text-xl">
+              {lead}
+            </p>
+          </Reveal>
+        )}
+        {children}
+      </div>
+      {aside && (
+        <Reveal y={16} delay={0.15}>
+          {aside}
+        </Reveal>
       )}
-      {children}
     </Container>
-  </ShaderHero>
+  </header>
 );
 
 export default PageHero;

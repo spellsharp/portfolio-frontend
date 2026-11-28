@@ -27,7 +27,7 @@ const Entry = ({ primary, secondary, secondaryUrl, orgs, period, detail }) => (
 
 const AboutPage = () => (
   <>
-    <PageHero eyebrow="About" title="Background" lead={profile.bio[0]} />
+    <PageHero eyebrow="About" title={profile.bio[0]} />
     <Container>
       <Section>
         <div className="max-w-prose space-y-6 text-[17px] text-muted">

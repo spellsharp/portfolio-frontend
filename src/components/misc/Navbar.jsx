@@ -18,6 +18,15 @@ const linkClass = ({ isActive }) =>
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparent over the top of the page; a quiet blurred bar once scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setOpen(false);
@@ -26,8 +35,14 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 nav-surface border-b border-rule-soft backdrop-blur-md">
-      <nav className="mx-auto flex max-w-page items-center justify-between px-6 py-4 md:px-10">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        scrolled || open
+          ? "nav-surface border-rule-soft backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
         <Link
           to="/"
           onClick={() => setOpen(false)}

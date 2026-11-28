@@ -8,21 +8,24 @@ const ContactPage = () => (
   <>
     <PageHero
       eyebrow="Contact"
-      title="Get in touch"
+      title={
+        <a
+          href={`mailto:${profile.email}`}
+          className="group inline-flex flex-wrap items-baseline gap-x-4"
+        >
+          <span className="underline-grow contact-email">
+            {profile.email.split("@")[0]}@<wbr />
+            {profile.email.split("@")[1]}
+          </span>
+          <Icon
+            name="arrowUpRight"
+            size={30}
+            className="text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+          />
+        </a>
+      }
       lead="Open to conversations about clinical machine learning, medical imaging, and open-source scientific tooling."
-    >
-      <a
-        href={`mailto:${profile.email}`}
-        className="hero-fade-in group mt-10 inline-flex w-fit items-center gap-3 font-serif text-2xl text-ink md:text-[44px]"
-      >
-        <span className="underline-grow">{profile.email}</span>
-        <Icon
-          name="arrowUpRight"
-          size={26}
-          className="text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-        />
-      </a>
-    </PageHero>
+    />
     <Container>
       <Section title="Elsewhere">
         <ul className="border-t border-rule-soft">

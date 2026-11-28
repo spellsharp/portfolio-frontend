@@ -69,7 +69,7 @@
   }
   @supports (background-color: color-mix(in srgb, red 50%, transparent)) {
     .nav-surface {
-      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      background-color: color-mix(in srgb, var(--bg) 70%, transparent);
     }
   }
 
@@ -188,9 +188,10 @@
 
 /* Large title used by the header of every inner page. */
 .page-title {
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
 }
 
 /* Frosted card with a hairline border and a soft accent glow on hover. */
@@ -220,5 +221,11 @@
 .group:hover .underline-grow {
   background-size: 100% 2px;
   color: var(--accent);
+}
+
+/* The contact email is the page title: no width cap, one line on desktop. */
+.page-title:has(.contact-email) {
+  max-width: none;
+  font-size: clamp(1.7rem, 4.4vw, 3.6rem);
 }
 
