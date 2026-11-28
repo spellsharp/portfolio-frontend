@@ -120,11 +120,16 @@
   }
 }
 
-/* Home hero name: very large serif, set tight. Where it crosses the portrait a
-   soft shadow keeps it readable without darkening the photo itself. */
+/* Home hero name: very large serif, set tight. On desktop it stays clear of
+   the portrait. On mobile it sits over the faded bottom of the photo, so a
+   soft shadow keeps it readable there only. */
 .hero-name {
-  font-size: clamp(3.4rem, 9.5vw, 7.25rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-shadow: 0 2px 28px rgba(14, 15, 16, 0.55);
+  font-size: clamp(3.2rem, 6vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 767px) {
+  .hero-name {
+    text-shadow: 0 2px 24px rgba(14, 15, 16, 0.6);
+  }
 }

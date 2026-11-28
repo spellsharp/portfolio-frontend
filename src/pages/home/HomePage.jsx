@@ -65,7 +65,7 @@ const HomePage = () => (
     <section className="relative overflow-hidden">
       <Container className="relative">
         {profile.portrait && (
-          <div className="relative -mx-6 mb-[-4.5rem] md:absolute md:right-10 md:top-28 md:mx-0 md:mb-0 md:w-[44%]">
+          <div className="relative -mx-6 mb-[-4.5rem] md:absolute md:right-10 md:top-28 md:mx-0 md:mb-0 md:w-[38%]">
             <img
               src={profile.portrait}
               alt={`Portrait of ${profile.name}`}
