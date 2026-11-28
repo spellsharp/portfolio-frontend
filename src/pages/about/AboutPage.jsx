@@ -27,7 +27,32 @@ const Entry = ({ primary, secondary, secondaryUrl, orgs, period, detail }) => (
 
 const AboutPage = () => (
   <>
-    <PageHero eyebrow="About" title={profile.bio[0]} />
+    <PageHero
+      eyebrow="About"
+      title="Background"
+      lead={profile.bio[0]}
+      aside={
+        <dl className="w-full border-t border-rule-soft md:w-[340px]">
+          {[
+            ["Now", `${experience[0].role}, ${experience[0].org}`],
+            ["Based in", "Kochi, India"],
+            [
+              "Studied",
+              `${education[0].degree.split(",")[0]}, ${education[0].org.split(",")[0]}`,
+            ],
+            ["Also", "Carnatic vocalist"],
+          ].map(([k, v]) => (
+            <div
+              key={k}
+              className="grid grid-cols-[90px_1fr] gap-4 border-b border-rule-soft py-3 text-[15px]"
+            >
+              <dt className="font-mono text-xs leading-6 text-faint">{k}</dt>
+              <dd className="text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      }
+    />
     <Container>
       <Section>
         <div className="max-w-prose space-y-6 text-[17px] text-muted">
