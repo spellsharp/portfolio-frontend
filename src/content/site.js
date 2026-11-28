@@ -22,7 +22,7 @@ export const profile = {
   tagline:
     "I build deep learning models for medical imaging and contribute to the open-source tools behind them.",
   bio: [
-    "I'm a deep learning researcher at Maitri-Labs. I work on medical imaging models trained on small datasets labelled by clinicians.",
+    "I'm a deep learning researcher at Maitri-Labs. I build medical imaging models for problems where expert labels are scarce and mistakes are costly.",
     "I've worked on congenital heart disease classification and cardiac segmentation, and on grading ulcerative colitis from endoscopy. In both, I care about calibration and failure cases as much as accuracy.",
     "Most recently, I built CHD-Bench: a benchmark in which vision-language models examine 3D cardiac CT and MRI scans in 3D Slicer and diagnose congenital heart disease.",
     "I also work on open-source scientific ML. For Google Summer of Code 2025, I added the Fourier Neural Operator to DeepChem.",
