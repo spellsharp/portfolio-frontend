@@ -5,19 +5,7 @@
 @tailwind utilities;
 
 :root {
-  --bg: #faf9f6;
-  --bg-raised: #ffffff;
-  --ink: #1a1a1a;
-  --ink-muted: #5c5c58;
-  --ink-faint: #8a8a84;
-  --rule: rgba(26, 26, 26, 0.12);
-  --rule-soft: rgba(26, 26, 26, 0.07);
-  --accent: #0f6b63;
-  --accent-soft: rgba(15, 107, 99, 0.09);
-  --selection: rgba(15, 107, 99, 0.16);
-}
-
-[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0e0f10;
   --bg-raised: #16181a;
   --ink: #ececea;
@@ -43,7 +31,6 @@
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.7;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -130,25 +117,5 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Home hero: darken the portrait and fade its left edge into the band. */
-.hero-shade {
-  background:
-    linear-gradient(
-      to right,
-      #0e0f10 3%,
-      rgba(14, 15, 16, 0.85) 18%,
-      rgba(14, 15, 16, 0.5) 45%,
-      rgba(14, 15, 16, 0.25) 100%
-    ),
-    linear-gradient(to top, #0e0f10 0%, transparent 30%),
-    linear-gradient(to left, #0e0f10 0%, transparent 8%);
-}
-
-@media (max-width: 767px) {
-  .hero-shade {
-    background: rgba(14, 15, 16, 0.65);
   }
 }

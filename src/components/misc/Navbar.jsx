@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
-import ThemeToggle from "./ThemeToggle";
 import { profile } from "../../content/site";
 
 export const navLinks = [
@@ -52,11 +51,9 @@ const Navbar = () => {
           >
             CV
           </a>
-          <ThemeToggle />
         </div>
 
         <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
